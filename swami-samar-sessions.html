@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Swami Samar Sessions - Chanting, Yoga Nidra, Pranayama">
+    <title>Swami Samar Sessions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            padding: 16px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: white;
+            padding: 32px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .section {
+            margin-bottom: 32px;
+        }
+        
+        .section-title {
+            color: #8b5cf6;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #8b5cf6;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .session-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        
+        .session-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .time {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        .paid-badge {
+            display: inline-block;
+            background: #ef4444;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+        
+        .location {
+            font-size: 14px;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+        
+        .urgent-card {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+            border: 2px solid #fca5a5;
+        }
+        
+        .urgent-card .icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .urgent-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .urgent-card p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 12px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            transition: transform 0.1s;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+        
+        .meeting-info {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #8b5cf6;
+        }
+        
+        .meeting-info p {
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: #4b5563;
+        }
+        
+        .meeting-info strong {
+            color: #1f2937;
+        }
+        
+        .charges {
+            background: #fef3c7;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .charges h4 {
+            color: #92400e;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .charges p {
+            color: #78350f;
+            font-size: 14px;
+        }
+        
+        .contact-info {
+            text-align: center;
+            padding: 16px;
+            background: #f9fafb;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+        
+        .contact-info p {
+            font-size: 15px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+        
+        .contact-info strong {
+            color: #8b5cf6;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+        
+        .day-header {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Swami Samar Sessions</h1>
+            <p>Chanting · Yoga Nidra · Pranayama</p>
+        </div>
+        
+        <div class="content">
+            <!-- MANASTHALA Section -->
+            <div class="section">
+                <h2 class="section-title">MANASTHALA (Offline)</h2>
+                
+                <div class="card">
+                    <div class="day-header">Monday | 4:30 – 6:00 PM</div>
+                    <div class="session-item">
+                        <div class="time">⏰ 4:30 – 5:00 PM</div>
+                        <div>Chanting (Sanskrit Mantra Foundations)</div>
+                    </div>
+                    <div class="session-item">
+                        <div class="time">⏰ 5:00 – 6:00 PM</div>
+                        <div>Yoga Nidra (Boosting the Immune System)</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="day-header">Thursday | 4:30 – 6:00 PM</div>
+                    <div class="session-item">
+                        <div class="time">⏰ 4:30 – 5:00 PM</div>
+                        <div>Chanting (Sanskrit Mantra Basic Course)</div>
+                    </div>
+                    <div class="session-item">
+                        <div class="time">⏰ 5:00 – 6:00 PM</div>
+                        <div>Pranayama (Sadhana Orientation)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VAJRA YOGA SHALA Online Section -->
+            <div class="section">
+                <h2 class="section-title">VAJRA YOGA SHALA – Online</h2>
+                
+                <div class="card">
+                    <div class="day-header">Monday</div>
+                    <div class="card-title">
+                        Yoga Nidra – Stress & Anxiety Master Class
+                        <span class="paid-badge">🔴 PAID</span>
+                    </div>
+                    <div class="time">⏰ 7:00 – 8:00 PM</div>
+                    <a href="https://learnonline.shankartantra.com/l/1a8edf82bd" class="btn">Join Class</a>
+                </div>
+                
+                <div class="card">
+                    <div class="day-header">Tuesday</div>
+                    <div class="card-title">Yoga Nidra (Sublimating Negative Experiences)</div>
+                    <div class="time">⏰ 8:30 – 9:30 PM</div>
+                </div>
+                
+                <div class="card">
+                    <div class="day-header">Tuesday</div>
+                    <div class="card-title">Bhagavad Gita – Zoom Session</div>
+                    <div class="meeting-info">
+                        <p><strong>Meeting Code:</strong> 84530952620</p>
+                        <p><strong>Passcode:</strong> OMTATSAT</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VAJRA YOGA SHALA Offline Section -->
+            <div class="section">
+                <h2 class="section-title">VAJRA YOGA SHALA – Offline</h2>
+                
+                <div class="card">
+                    <div class="day-header">Wednesday</div>
+                    <div class="card-title">Vedic Chanting</div>
+                    <div class="time">⏰ 3:30 – 4:30 PM</div>
+                    <div class="location">📍 Bodhi Tree, Gokulam</div>
+                </div>
+                
+                <div class="card">
+                    <div class="day-header">Thursday</div>
+                    <div class="card-title">Yoga Nidra</div>
+                    <div class="time">⏰ 6:30 – 7:30 PM</div>
+                    <div class="location">📍 YOGA GITA SHALA</div>
+                    <a href="https://maps.app.goo.gl/dbqKEJELHN4CY8yf9" class="btn">Open Location</a>
+                </div>
+            </div>
+            
+            <!-- Urgent Notice -->
+            <div class="urgent-card">
+                <div class="icon">⚠️</div>
+                <h3>Urgent Notice</h3>
+                <p><strong>Last date for registration for offline sessions by Vajra Yoga Shala this week:</strong></p>
+                <p style="margin-top: 8px; font-size: 17px; font-weight: 700;">14th Jan – Morning</p>
+            </div>
+            
+            <!-- Registration Section -->
+            <div class="section">
+                <h2 class="section-title">Registration & Contact</h2>
+                
+                <a href="https://tiny.cc/samarvcyn" class="btn btn-primary">Register Now</a>
+                
+                <div class="charges">
+                    <h4>💰 Session Charges</h4>
+                    <p><strong>Offline Sessions:</strong> Donation – Rs 500 suggested</p>
+                </div>
+                
+                <div class="contact-info">
+                    <p><strong>Instagram:</strong> @vajrayogashala</p>
+                </div>
+                
+                <a href="https://chat.whatsapp.com/E11e050HWxv7F8JfnVem5J" class="btn">Join WhatsApp Community</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🙏 Namaste</p>
+        </div>
+    </div>
+</body>
+</html>
